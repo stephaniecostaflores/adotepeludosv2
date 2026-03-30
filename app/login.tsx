@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
@@ -7,6 +8,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
+  const router = useRouter();
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -17,6 +19,7 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       await signIn(email, password);
+      router.replace('/(tabs)');
     } catch (error) {
       let errorMessage = 'Falha no login';
       
