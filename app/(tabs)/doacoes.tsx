@@ -1,13 +1,13 @@
-import React from 'react';
+import { useRouter } from "expo-router";
+import React from "react";
 import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
   Image,
-} from 'react-native';
-import { useRouter } from 'expo-router';
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export type Campanha = {
   id: string;
@@ -30,34 +30,46 @@ export type Doacao = {
 
 export const CAMPANHAS_MOCK: Campanha[] = [
   {
-    id: '1',
-    titulo: 'Tratamento do Rex',
+    id: "1",
+    titulo: "Tratamento do Rex",
     descricao:
-      'Rex precisa de cirurgia urgente na pata. Ajude a cobrir as despesas veterinárias.',
+      "Rex precisa de cirurgia urgente na pata. Ajude a cobrir as despesas veterinárias.",
     meta: 2000,
     arrecadado: 1200,
   },
   {
-    id: '2',
-    titulo: 'Castração de gatinhos',
+    id: "2",
+    titulo: "Castração de gatinhos",
     descricao:
-      'Campanha de castração coletiva para reduzir o número de animais em situação de rua.',
+      "Campanha de castração coletiva para reduzir o número de animais em situação de rua.",
     meta: 2000,
     arrecadado: 800,
   },
   {
-    id: '3',
-    titulo: 'Ração para o abrigo',
+    id: "3",
+    titulo: "Ração para o abrigo",
     descricao:
-      'O abrigo está precisando de ração para mais de 30 animais. Contribua com qualquer valor.',
+      "O abrigo está precisando de ração para mais de 30 animais. Contribua com qualquer valor.",
     meta: 500,
     arrecadado: 450,
   },
 ];
 
 export const HISTORICO_MOCK: Doacao[] = [
-  { id: 'h1', campanhaId: '1', campanhaNome: 'Tratamento do Rex', valor: 50, data: '15/03/2025' },
-  { id: 'h2', campanhaId: '3', campanhaNome: 'Ração para o abrigo', valor: 30, data: '02/02/2025' },
+  {
+    id: "h1",
+    campanhaId: "1",
+    campanhaNome: "Tratamento do Rex",
+    valor: 50,
+    data: "15/03/2025",
+  },
+  {
+    id: "h2",
+    campanhaId: "3",
+    campanhaNome: "Ração para o abrigo",
+    valor: 30,
+    data: "02/02/2025",
+  },
 ];
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -67,7 +79,7 @@ function pct(arrecadado: number, meta: number) {
 }
 
 function brl(valor: number) {
-  return `R$ ${valor.toLocaleString('pt-BR')}`;
+  return `R$ ${valor.toLocaleString("pt-BR")}`;
 }
 
 // ── componente ────────────────────────────────────────────────────────────────
@@ -76,10 +88,9 @@ export default function DoacoesScreen() {
   const router = useRouter();
 
   function abrirDetalhe(campanha: Campanha) {
-    // Passa os dados via query params (serializado)
     router.push({
-      pathname: '/doacoes/detalhe',
-      params: { campanhaJson: JSON.stringify(campanha) },
+      pathname: "/(tabs)/contribuir",
+      params: { id: campanha.id, titulo: campanha.titulo },
     });
   }
 
@@ -123,7 +134,9 @@ export default function DoacoesScreen() {
                 <View
                   style={[
                     styles.progressFill,
-                    { width: `${pct(campanha.arrecadado, campanha.meta) * 100}%` },
+                    {
+                      width: `${pct(campanha.arrecadado, campanha.meta) * 100}%`,
+                    },
                   ]}
                 />
               </View>
@@ -144,7 +157,9 @@ export default function DoacoesScreen() {
         </Text>
 
         {HISTORICO_MOCK.length === 0 ? (
-          <Text style={styles.emptyText}>Você ainda não fez nenhuma doação.</Text>
+          <Text style={styles.emptyText}>
+            Você ainda não fez nenhuma doação.
+          </Text>
         ) : (
           HISTORICO_MOCK.map((d) => (
             <View key={d.id} style={styles.histItem}>
@@ -166,102 +181,102 @@ export default function DoacoesScreen() {
 // ── estilos ───────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1, backgroundColor: "#fff" },
 
   header: {
-    backgroundColor: '#FF6B00',
+    backgroundColor: "#FF6B00",
     paddingTop: 56,
     paddingBottom: 20,
     paddingHorizontal: 20,
   },
-  headerTitle: { color: '#fff', fontSize: 22, fontWeight: 'bold' },
-  headerSub: { color: 'rgba(255,255,255,0.85)', fontSize: 14, marginTop: 2 },
+  headerTitle: { color: "#fff", fontSize: 22, fontWeight: "bold" },
+  headerSub: { color: "rgba(255,255,255,0.85)", fontSize: 14, marginTop: 2 },
 
   body: { padding: 16 },
 
   sectionLabel: {
     fontSize: 11,
-    color: '#999',
-    textTransform: 'uppercase',
+    color: "#999",
+    textTransform: "uppercase",
     letterSpacing: 0.8,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: 12,
   },
 
   // Card de campanha
   card: {
     borderWidth: 1,
-    borderColor: '#FFA500',
+    borderColor: "#FFA500",
     borderRadius: 10,
-    overflow: 'hidden',
+    overflow: "hidden",
     marginBottom: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
   },
-  cardImg: { width: '100%', height: 130, resizeMode: 'cover' },
+  cardImg: { width: "100%", height: 130, resizeMode: "cover" },
   cardImgPlaceholder: {
-    width: '100%',
+    width: "100%",
     height: 110,
-    backgroundColor: '#FFF0E0',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#FFF0E0",
+    alignItems: "center",
+    justifyContent: "center",
   },
   cardImgEmoji: { fontSize: 40 },
   cardBody: { padding: 14 },
-  cardTitle: { fontSize: 16, fontWeight: 'bold', color: '#FF6B00' },
-  cardDesc: { fontSize: 13, color: '#666', marginTop: 6, lineHeight: 19 },
+  cardTitle: { fontSize: 16, fontWeight: "bold", color: "#FF6B00" },
+  cardDesc: { fontSize: 13, color: "#666", marginTop: 6, lineHeight: 19 },
 
   // Progresso
   progressRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginTop: 12,
     marginBottom: 4,
   },
-  progressText: { fontSize: 11, color: '#999' },
+  progressText: { fontSize: 11, color: "#999" },
   progressBar: {
     height: 7,
-    backgroundColor: '#FFE0C0',
+    backgroundColor: "#FFE0C0",
     borderRadius: 6,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   progressFill: {
-    height: '100%',
-    backgroundColor: '#FF6B00',
+    height: "100%",
+    backgroundColor: "#FF6B00",
     borderRadius: 6,
   },
 
   // Botão
   button: {
-    backgroundColor: '#FF6B00',
+    backgroundColor: "#FF6B00",
     padding: 12,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 12,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 3,
   },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
+  buttonText: { color: "#fff", fontWeight: "bold", fontSize: 14 },
 
   // Histórico
   histItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
-  histNome: { fontSize: 13, color: '#333' },
-  histData: { fontSize: 11, color: '#aaa', marginTop: 2 },
-  histValor: { fontSize: 14, fontWeight: 'bold', color: '#FF6B00' },
+  histNome: { fontSize: 13, color: "#333" },
+  histData: { fontSize: 11, color: "#aaa", marginTop: 2 },
+  histValor: { fontSize: 14, fontWeight: "bold", color: "#FF6B00" },
 
-  emptyText: { fontSize: 13, color: '#aaa', textAlign: 'center', marginTop: 8 },
+  emptyText: { fontSize: 13, color: "#aaa", textAlign: "center", marginTop: 8 },
 });
